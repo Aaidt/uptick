@@ -1,12 +1,16 @@
 {
-  "name": "pusher",
-  "module": "index.ts",
-  "type": "module",
-  "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
-  }
+   "name": "pusher",
+   "module": "index.ts",
+   "type": "module",
+   "private": true,
+   "dependencies": {
+      "@repo/redis-streams": "*",
+      "@repo/store": "*"
+   },
+   "devDependencies": {
+      "@types/bun": "latest"
+   },
+   "peerDependencies": {
+      "typescript": "^5"
+   }
 }
