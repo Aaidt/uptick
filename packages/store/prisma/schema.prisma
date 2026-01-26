@@ -38,7 +38,8 @@ model region {
    id   String @id @default(uuid())
    name String @unique
 
-   websites website[]
+   websites       website[]
+   website_status website_status[]
 }
 
 model website_status {
@@ -47,8 +48,10 @@ model website_status {
    status           status
    created_at       DateTime @default(now())
 
-   website   website @relation(fields: [websiteId], references: [id])
-   websiteId String
+   region     region  @relation(fields: [region_id], references: [id])
+   region_id  String
+   website    website @relation(fields: [website_id], references: [id])
+   website_id String
 }
 
 enum status {
