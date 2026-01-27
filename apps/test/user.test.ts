@@ -18,12 +18,12 @@ describe("User", () => {
    test("User signs up successfully", async () => {
       try {
          const res = await axios.post(`${BACKEND_URL}/user/signup`, {
-            username: "test",
+            username: Math.random().toString(),
             password: "password"
          })
          console.log("signup test response", res)
          expect(res.status).toBe(200);
-         expect(res.data.user.id).toBeDefined();
+         expect(res.data.id).toBeDefined();
       } catch (e) {
          // console.log(e);
       }

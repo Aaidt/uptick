@@ -19,7 +19,7 @@ export async function createUser(): Promise<{ id: string, jwt: string }> {
    console.log("response2", response2)
 
    return {
-      id: response1.data.user.id,
+      id: response1.data.id,
       jwt: response2.data.token
    }
 }

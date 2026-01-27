@@ -21,7 +21,7 @@ app.post("/user/signup", async (req, res) => {
       });
 
       res.status(200).json({
-         success: "true", user: user
+         success: "true", id: user.id
       });
    } catch (e) {
       console.log("Error signing up: ", e);
