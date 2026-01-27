@@ -2,6 +2,7 @@ import express from "express";
 import { prismaClient } from "@repo/store/prismaClient";
 import { hash, compare } from "bcrypt";
 import jwt from "jsonwebtoken";
+import { middleware } from "./middleware";
 
 const app = express();
 app.use(express.json());
@@ -24,6 +25,9 @@ app.post("/user/signup", async (req, res) => {
          success: "true", id: user.id
       });
    } catch (e) {
+      res.status(500).json({
+         message: "User already exists"
+      })
       console.log("Error signing up: ", e);
    }
 })
@@ -59,47 +63,71 @@ app.post("/user/login", async (req, res) => {
          res.json({
             success: "false"
          });
+         return
       }
    } catch (e) {
+      res.status(500).json({
+         message: "Something went wrong while logging in..."
+      })
       console.log("Error logging in: ", e);
    }
 })
 
-app.post("/websites", async (req, res) => {
-   const { url, region } = req.body;
+app.post("/websites", middleware, async (req, res) => {
+   const { url } = req.body;
    const user_id = req.user_id
+
+   if (!url) {
+      res.status(400).json({
+         success: "false",
+         message: "Missing url"
+      });
+      return
+   }
 
    try {
       const website = await prismaClient.website.create({
          data: {
-            url,
-            region,
-            user: { connect: { id: user_id } }
+            url: url,
+            user_id: user_id!
          }
       });
       res.status(200).json({
          success: "true",
-         website
+         id: website.id
       });
    } catch (e) {
+      res.status(500).json({
+         message: "Something went wrong while creating website..."
+      })
       console.log("Error creating website: ", e);
    }
 })
 
-app.get("/status/:website_id", async (req, res) => {
-   const { website_id } = req.params;
+app.get("/status/:website_id", middleware, async (req, res) => {
+   const website_id = req.params.website_id as string;
+   if (!website_id) {
+      res.status(400).json({
+         success: "false",
+         message: "Missing website_id"
+      });
+      return
+   }
 
    try {
-      const status = await prismaClient.website.findUnique({
-         where: { id: website_id },
+      const website = await prismaClient.website.findFirst({
+         where: { user_id: req.user_id, id: website_id },
          include: { status: { orderBy: { created_at: "desc" } } }
       })
 
       res.status(200).json({
          success: "true",
-         status
+         website
       });
    } catch (e) {
+      res.status(500).json({
+         message: "Something went wrong while getting status..."
+      })
       console.log("Error getting status: ", e);
    }
 })

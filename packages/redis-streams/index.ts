@@ -4,7 +4,7 @@ export const redis = await createClient()
    .on("error", (err) => console.log("Redis Client Error", err))
    .connect();
 
-const STREAM_NAME = "uptiq:websites";
+const STREAM_NAME = "uptiq:website";
 
 type websiteEvent = { url: string, id: string }
 
@@ -22,4 +22,21 @@ export async function xAddBulk(websites: websiteEvent[]) {
    }))
 }
 
-async function xReadGroup() { }
+export async function xReadGroup(consumerGroup: string, workerId: string): Promise<any> {
+   const res = await redis.xReadGroup(
+      consumerGroup, workerId, {
+      key: STREAM_NAME,
+      id: ">"
+   }, {
+      'COUNT': 5
+   }
+   )
+
+   console.log(res?.[0].messages)
+   return res;
+}
+
+export async function xAck(consumerGroup: string, eventId: string) {
+   const res = await redis.xAck(STREAM_NAME, consumerGroup, eventId);
+   return res;
+}

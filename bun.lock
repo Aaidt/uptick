@@ -75,6 +75,9 @@
     },
     "apps/worker": {
       "name": "worker",
+      "dependencies": {
+        "@repo/redis-streams": "*",
+      },
       "devDependencies": {
         "@types/bun": "latest",
       },

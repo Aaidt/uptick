@@ -15,8 +15,8 @@ export async function createUser(): Promise<{ id: string, jwt: string }> {
       password: "password"
    })
 
-   console.log("response1", response1)
-   console.log("response2", response2)
+   // console.log("response1", response1)
+   // console.log("response2", response2)
 
    return {
       id: response1.data.id,
@@ -24,4 +24,3 @@ export async function createUser(): Promise<{ id: string, jwt: string }> {
    }
 }
 
-createUser()
