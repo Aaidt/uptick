@@ -77,6 +77,9 @@
       "name": "worker",
       "dependencies": {
         "@repo/redis-streams": "*",
+        "@repo/store": "*",
+        "@types/axios": "^0.14.4",
+        "axios": "^1.13.3",
       },
       "devDependencies": {
         "@types/bun": "latest",

@@ -28,7 +28,7 @@ export async function xAddBulk(websites: websiteEvent[]) {
    }))
 }
 
-export async function xReadGroup(consumerGroup: string, workerId: string): Promise<MessageType[]> {
+export async function xReadGroup(consumerGroup: string, workerId: string): Promise<MessageType[] | undefined> {
    const res = await redis.xReadGroup(
       consumerGroup, workerId, {
       key: STREAM_NAME,
@@ -39,7 +39,7 @@ export async function xReadGroup(consumerGroup: string, workerId: string): Promi
    )
    if (!res) return [];
    //@ts-ignore
-   let messages: MessageType[] = res[0].messages;
+   let messages: MessageType[] | undefined = res[0].messages;
    return messages;
 }
 
