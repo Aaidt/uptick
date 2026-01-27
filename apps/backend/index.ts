@@ -20,7 +20,7 @@ app.post("/user/signup", async (req, res) => {
          },
       });
 
-      res.json({
+      res.status(200).json({
          success: "true", user: user
       });
    } catch (e) {
@@ -28,7 +28,7 @@ app.post("/user/signup", async (req, res) => {
    }
 })
 
-app.post("/login", async (req, res) => {
+app.post("/user/login", async (req, res) => {
    const { username, password } = req.body;
 
    try {
@@ -37,6 +37,13 @@ app.post("/login", async (req, res) => {
             username
          }
       });
+      if (!user) {
+         res.status(401).json({
+            success: "false",
+            message: "Invalid credentials"
+         });
+         return
+      }
 
       const passwordMatch = await compare(password, user.password);
       const token = jwt.sign({
@@ -44,7 +51,7 @@ app.post("/login", async (req, res) => {
       }, JWT_SECRET)
 
       if (passwordMatch) {
-         res.json({
+         res.status(200).json({
             success: "true",
             token
          });
@@ -70,7 +77,7 @@ app.post("/websites", async (req, res) => {
             user: { connect: { id: user_id } }
          }
       });
-      res.json({
+      res.status(200).json({
          success: "true",
          website
       });
