@@ -7,7 +7,13 @@ export const redis = await createClient()
 const STREAM_NAME = "uptiq:website";
 
 type websiteEvent = { url: string, id: string }
-
+type MessageType = {
+   id: string,
+   message: {
+      url: string,
+      id: string
+   }
+}
 
 async function xAdd({ url, id }: websiteEvent) {
    await redis.xAdd(STREAM_NAME, "*", {
@@ -22,7 +28,7 @@ export async function xAddBulk(websites: websiteEvent[]) {
    }))
 }
 
-export async function xReadGroup(consumerGroup: string, workerId: string): Promise<any> {
+export async function xReadGroup(consumerGroup: string, workerId: string): Promise<MessageType[]> {
    const res = await redis.xReadGroup(
       consumerGroup, workerId, {
       key: STREAM_NAME,
@@ -31,12 +37,17 @@ export async function xReadGroup(consumerGroup: string, workerId: string): Promi
       'COUNT': 5
    }
    )
+   if (!res) return [];
+   //@ts-ignore
+   let messages: MessageType[] = res[0].messages;
+   return messages;
+}
 
-   console.log(res?.[0].messages)
+async function xAck(consumerGroup: string, eventId: string) {
+   const res = await redis.xAck(STREAM_NAME, consumerGroup, eventId);
    return res;
 }
 
-export async function xAck(consumerGroup: string, eventId: string) {
-   const res = await redis.xAck(STREAM_NAME, consumerGroup, eventId);
-   return res;
+export async function xAckBulk(consumerGroup: string, eventId: string[]) {
+   eventId.map(e => xAck(consumerGroup, e))
 }
