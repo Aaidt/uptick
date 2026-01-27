@@ -5,6 +5,4 @@ import { PrismaClient } from './generated/prisma/client'
 const connectionString = `${process.env.DATABASE_URL}`
 
 const adapter = new PrismaPg({ connectionString })
-const prismaClient = new PrismaClient({ adapter })
-
-export { prismaClient }
+export const prismaClient = new PrismaClient({ adapter })

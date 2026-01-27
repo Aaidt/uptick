@@ -1,1 +1,1 @@
-console.log("Hello via Bun!");
+// do a bulk db upload after hitting the sites
