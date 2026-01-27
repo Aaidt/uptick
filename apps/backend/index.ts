@@ -104,6 +104,35 @@ app.post("/websites", middleware, async (req, res) => {
    }
 })
 
+app.get("/websites", middleware, async (req, res) => {
+   const user_id = req.user_id;
+
+   try {
+      const websites = await prismaClient.website.findMany({
+         where: {
+            user_id: user_id
+         },
+         include: {
+           status: {
+             take: 1,
+             orderBy: { created_at: 'desc' }
+           }
+         }
+      });
+
+      res.status(200).json({
+         success: "true",
+         websites
+      });
+   } catch (e) {
+      res.status(500).json({
+         message: "Something went wrong while fetching websites..."
+      });
+      console.log("Error fetching websites: ", e);
+   }
+})
+
+
 app.get("/status/:website_id", middleware, async (req, res) => {
    const website_id = req.params.website_id as string;
    if (!website_id) {

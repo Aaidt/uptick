@@ -1,101 +1,106 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
-import styles from "./page.module.css";
-
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
-
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
+import { Navbar } from "@/components/Navbar";
+import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { CheckCircle2, Globe, Shield, Zap } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <main className="flex-1 flex flex-col">
+        {/* Hero Section */}
+        <section className="container text-center py-24 lg:py-32 flex flex-col items-center justify-center gap-8 relative overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-3xl -z-10"></div>
+          <div className="flex flex-col gap-6 max-w-4xl items-center relative z-10">
+            <div className="rounded-full border px-4 py-1.5 text-sm font-medium bg-secondary/50 backdrop-blur-sm text-secondary-foreground">
+              Now available in public beta
+            </div>
+            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tighter" style={{ lineHeight: 1.1 }}>
+              Website monitoring <br /> <span className="text-gradient">reimagined.</span>
+            </h1>
+            <p className="text-xl text-muted text-center max-w-2xl leading-relaxed">
+              Uptiq provides real-time insights into your implementation's performance and availability. 
+              Simple, reliable, and designed for modern engineering teams.
+            </p>
+          </div>
+          <div className="flex gap-4 mt-4">
+            <Link href="/signup">
+              <Button className="h-12 px-8 text-base shadow-lg shadow-primary/25">Start Monitoring Now</Button>
+            </Link>
+            <Link href="/login">
+              <Button variant="outline" className="h-12 px-8 text-base bg-background/50 backdrop-blur-sm">
+                Live Demo
+              </Button>
+            </Link>
+          </div>
+        </section>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
+        {/* Features Section */}
+        <section className="container py-20">
+          <div className="grid gap-8 md:grid-cols-3" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
+            <div className="p-8 rounded-lg border bg-card flex flex-col gap-4 hover:shadow-sm transition-shadow">
+              <div className="p-3 border rounded w-fit">
+                <Zap className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold">Real-time Latency</h3>
+              <p className="text-muted">
+                Track your website's response time from multiple regions globally. 
+                Get precise metrics to optimize performance.
+              </p>
+            </div>
+            <div className="p-8 rounded-lg border bg-card flex flex-col gap-4 hover:shadow-sm transition-shadow">
+              <div className="p-3 border rounded w-fit">
+                <Shield className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold">Instant Alerts</h3>
+              <p className="text-muted">
+                Receive notifications the second your site goes down. 
+                Configure alerts for email, SMS, or Slack integrations.
+              </p>
+            </div>
+            <div className="p-8 rounded-lg border bg-card flex flex-col gap-4 hover:shadow-sm transition-shadow">
+              <div className="p-3 border rounded w-fit">
+                <Globe className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold">Global Coverage</h3>
+              <p className="text-muted">
+                Monitor uptime from verified nodes across North America, 
+                Europe, and Asia Pacific regions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Social Proof / Trust */}
+        <section className="border-t bg-secondary/50 py-20">
+          <div className="container text-center">
+             <h2 className="text-3xl font-bold tracking-tight mb-8">Trusted by developers worldwide</h2>
+             <div className="flex flex-wrap justify-center gap-8 opacity-50 grayscale">
+                {/* Placeholders for logos */}
+                <div className="font-bold text-xl">ACME Corp</div>
+                <div className="font-bold text-xl">Globex</div>
+                <div className="font-bold text-xl">Soylent Corp</div>
+                <div className="font-bold text-xl">Initech</div>
+             </div>
+          </div>
+        </section>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
+      <footer className="border-t py-12">
+        <div className="container flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-2 font-bold text-lg">
+            <div style={{ width: "20px", height: "20px", background: "currentColor", borderRadius: "4px" }}></div>
+            Uptiq
+          </div>
+          <p className="text-muted text-sm">
+            &copy; {new Date().getFullYear()} Uptiq Inc. All rights reserved.
+          </p>
+          <div className="flex gap-6 text-sm text-muted">
+             <Link href="#" className="hover:underline">Privacy</Link>
+             <Link href="#" className="hover:underline">Terms</Link>
+             <Link href="#" className="hover:underline">Twitter</Link>
+             <Link href="#" className="hover:underline">GitHub</Link>
+          </div>
+        </div>
       </footer>
     </div>
   );
