@@ -3,9 +3,11 @@ import { prismaClient } from "@repo/store/prismaClient";
 import { hash, compare } from "bcrypt";
 import jwt from "jsonwebtoken";
 import { middleware } from "./middleware";
+import cors from "cors"
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 const JWT_SECRET = process.env.JWT_SECRET as string;
 

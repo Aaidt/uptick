@@ -35,7 +35,7 @@ async function fetchWebsite(websiteId: string, url: string) {
       console.log("missing region_id")
       return
    }
-   return new Promise<void>((resolve, reject) => {
+   return new Promise<void>(resolve => {
       const startTime = Date.now();
       axios.get(url)
          .then(async () => {
