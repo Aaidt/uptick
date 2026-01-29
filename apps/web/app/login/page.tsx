@@ -1,5 +1,7 @@
-import LoginForm from "@/components/auth/login-form";
-
-export default function LoginPage() {
-  return <LoginForm />;
+export default function Login(){
+  return (
+    <div>
+      <h1>Login</h1>
+    </div>
+  )
 }
