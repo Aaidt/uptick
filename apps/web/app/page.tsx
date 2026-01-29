@@ -83,6 +83,99 @@ const FeatureItem = ({ icon: Icon, title, description }: FeatureItemProps) => (
   </div>
 );
 
+const DashboardPreview = () => {
+  const [chartData, setChartData] = useState<number[]>([]);
+
+  useEffect(() => {
+    // Generate deterministic random-looking data on mount
+    const data = Array.from({ length: 40 }, () => Math.random());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setChartData(data);
+  }, []);
+
+  return (
+    <div className="relative rounded-2xl bg-slate-900 p-2 sm:p-4 shadow-2xl ring-1 ring-slate-900/10">
+      {/* Window Controls */}
+      <div className="absolute top-0 left-0 right-0 h-10 bg-slate-800 rounded-t-2xl flex items-center px-4 gap-2 z-10">
+          <div className="w-3 h-3 rounded-full bg-red-500" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500" />
+          <div className="w-3 h-3 rounded-full bg-green-500" />
+      </div>
+
+      {/* Dashboard Mockup Content */}
+      <div className="bg-slate-950 rounded-xl pt-10 overflow-hidden min-h-[400px] md:min-h-[600px] border border-slate-800 relative">
+          
+          {/* Sidebar */}
+          <div className="absolute left-0 top-10 bottom-0 w-64 border-r border-slate-800 bg-slate-900 hidden md:flex flex-col p-4">
+            <div className="mb-8 px-2">
+              <div className="h-6 w-24 bg-slate-800 rounded animate-pulse"></div>
+            </div>
+            <div className="space-y-2">
+                {[1,2,3,4,5].map(i => (
+                  <div key={i} className={`h-8 w-full rounded flex items-center px-3 ${i === 1 ? 'bg-indigo-500/10 border border-indigo-500/20 text-indigo-400' : 'text-slate-500'}`}>
+                    <div className="h-2 w-2 rounded-full bg-current mr-3"></div>
+                    <div className="h-2 w-20 bg-current opacity-40 rounded"></div>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          {/* Main Content Area */}
+          <div className="md:ml-64 p-6 md:p-10 text-slate-300">
+            <div className="flex justify-between items-end mb-8 border-b border-slate-800 pb-6">
+              <div>
+                <h2 className="text-2xl font-bold text-white mb-2">Production API</h2>
+                <div className="flex items-center gap-2 text-sm text-green-400">
+                  <CheckCircle2 size={16} />
+                  <span>Up • Checked 2s ago</span>
+                </div>
+              </div>
+              <div className="text-right">
+                  <div className="text-3xl font-mono font-bold text-white">99.99%</div>
+                  <div className="text-sm text-slate-500">Uptime (30 days)</div>
+              </div>
+            </div>
+
+            {/* Chart Replica */}
+            <div className="h-48 flex items-end justify-between gap-1 mb-10">
+                {chartData.map((val, i) => {
+                  const height = val > 0.9 ? '30%' : '100%';
+                  const color = height === '30%' ? 'bg-red-500' : 'bg-green-500';
+                  return (
+                    <div key={i} className={`w-full ${color} rounded-sm opacity-80 hover:opacity-100 transition-opacity`} style={{ height: height === '100%' ? `${80 + val * 20}%` : '20%' }}></div>
+                  )
+                })}
+            </div>
+
+            {/* Incident List */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded border border-slate-800">
+                  <div className="flex items-center gap-4">
+                    <CheckCircle2 className="text-green-500" />
+                    <div>
+                      <div className="text-white font-medium">Resolution: Database connection restored</div>
+                      <div className="text-xs text-slate-500">Today, 10:42 AM</div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-mono text-slate-500">241ms</span>
+              </div>
+              <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded border border-slate-800">
+                  <div className="flex items-center gap-4">
+                    <XCircle className="text-red-500" />
+                    <div>
+                      <div className="text-white font-medium">Incident: Connection timeout</div>
+                      <div className="text-xs text-slate-500">Today, 10:38 AM</div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-mono text-slate-500">Timeout</span>
+              </div>
+            </div>
+          </div>
+      </div>
+    </div>
+  );
+};
+
 // --- Main Page ---
 
 export default function LandingPage() {
@@ -139,85 +232,7 @@ export default function LandingPage() {
       {/* Dashboard Preview Section */}
       <section className="px-6 mb-20">
         <div className="max-w-6xl mx-auto">
-          <div className="relative rounded-2xl bg-slate-900 p-2 sm:p-4 shadow-2xl ring-1 ring-slate-900/10">
-            {/* Window Controls */}
-            <div className="absolute top-0 left-0 right-0 h-10 bg-slate-800 rounded-t-2xl flex items-center px-4 gap-2 z-10">
-               <div className="w-3 h-3 rounded-full bg-red-500" />
-               <div className="w-3 h-3 rounded-full bg-yellow-500" />
-               <div className="w-3 h-3 rounded-full bg-green-500" />
-            </div>
-
-            {/* Dashboard Mockup Content */}
-            <div className="bg-slate-950 rounded-xl pt-10 overflow-hidden min-h-[400px] md:min-h-[600px] border border-slate-800 relative">
-               
-               {/* Sidebar */}
-               <div className="absolute left-0 top-10 bottom-0 w-64 border-r border-slate-800 bg-slate-900 hidden md:flex flex-col p-4">
-                  <div className="mb-8 px-2">
-                    <div className="h-6 w-24 bg-slate-800 rounded animate-pulse"></div>
-                  </div>
-                  <div className="space-y-2">
-                     {[1,2,3,4,5].map(i => (
-                       <div key={i} className={`h-8 w-full rounded flex items-center px-3 ${i === 1 ? 'bg-indigo-500/10 border border-indigo-500/20 text-indigo-400' : 'text-slate-500'}`}>
-                         <div className="h-2 w-2 rounded-full bg-current mr-3"></div>
-                         <div className="h-2 w-20 bg-current opacity-40 rounded"></div>
-                       </div>
-                     ))}
-                  </div>
-               </div>
-
-               {/* Main Content Area */}
-               <div className="md:ml-64 p-6 md:p-10 text-slate-300">
-                  <div className="flex justify-between items-end mb-8 border-b border-slate-800 pb-6">
-                    <div>
-                      <h2 className="text-2xl font-bold text-white mb-2">Production API</h2>
-                      <div className="flex items-center gap-2 text-sm text-green-400">
-                        <CheckCircle2 size={16} />
-                        <span>Up • Checked 2s ago</span>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                       <div className="text-3xl font-mono font-bold text-white">99.99%</div>
-                       <div className="text-sm text-slate-500">Uptime (30 days)</div>
-                    </div>
-                  </div>
-
-                  {/* Chart Replica */}
-                  <div className="h-48 flex items-end justify-between gap-1 mb-10">
-                     {[...Array(40)].map((_, i) => {
-                       const height = Math.random() > 0.9 ? '30%' : '100%';
-                       const color = height === '30%' ? 'bg-red-500' : 'bg-green-500';
-                       return (
-                         <div key={i} className={`w-full ${color} rounded-sm opacity-80 hover:opacity-100 transition-opacity`} style={{ height: height === '100%' ? `${80 + Math.random() * 20}%` : '20%' }}></div>
-                       )
-                     })}
-                  </div>
-
-                  {/* Incident List */}
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded border border-slate-800">
-                       <div className="flex items-center gap-4">
-                          <CheckCircle2 className="text-green-500" />
-                          <div>
-                            <div className="text-white font-medium">Resolution: Database connection restored</div>
-                            <div className="text-xs text-slate-500">Today, 10:42 AM</div>
-                          </div>
-                       </div>
-                       <span className="text-xs font-mono text-slate-500">241ms</span>
-                    </div>
-                    <div className="flex items-center justify-between p-4 bg-slate-900/50 rounded border border-slate-800">
-                       <div className="flex items-center gap-4">
-                          <XCircle className="text-red-500" />
-                          <div>
-                            <div className="text-white font-medium">Incident: Connection timeout</div>
-                            <div className="text-xs text-slate-500">Today, 10:38 AM</div>
-                          </div>
-                       </div>
-                       <span className="text-xs font-mono text-slate-500">Timeout</span>
-                    </div>
-                  </div>
-               </div>
-            </div>
-          </div>
+          <DashboardPreview />
         </div>
       </section>
 
@@ -283,7 +298,7 @@ export default function LandingPage() {
                   <XCircle className="text-rose-500 shrink-0 mt-1" size={24} />
                   <div>
                     <span className="font-bold text-xl block mb-1">Slow Checks</span>
-                    <p className="text-slate-400 text-sm leading-relaxed">5-minute check intervals mean you're the last to know.</p>
+                    <p className="text-slate-400 text-sm leading-relaxed">5-minute check intervals mean you&apos;re the last to know.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 opacity-60">
