@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { authApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { LogOut, Menu, X, Zap, Activity, Globe } from "lucide-react";
@@ -11,9 +12,17 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const pathname = usePathname();
 
   const handleLogout = () => {
     authApi.logout();
+  };
+
+  const isActiveLink = (href: string) => {
+    if (href === "/dashboard") {
+      return pathname === href || pathname === "/dashboard/";
+    }
+    return pathname.startsWith(href);
   };
 
   return (
@@ -43,14 +52,23 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           <div className="px-6 space-y-1">
             <a
               href="/dashboard"
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-md bg-blue-50 text-blue-700"
+              className={`flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                isActiveLink("/dashboard") &&
+                !isActiveLink("/dashboard/websites")
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              }`}
             >
               <Activity className="h-5 w-5" />
               <span>Dashboard</span>
             </a>
             <a
               href="/dashboard/websites"
-              className="flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-md text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              className={`flex items-center space-x-3 px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                isActiveLink("/dashboard/websites")
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+              }`}
             >
               <Globe className="h-5 w-5" />
               <span>Websites</span>
